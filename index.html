@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axtarış</title>
+
+<style>
+
+body{
+background:#000;
+color:white;
+font-family:Arial, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+flex-direction:column;
+}
+
+.container{
+text-align:center;
+}
+
+h1{
+margin-bottom:30px;
+}
+
+.search-box{
+display:flex;
+gap:10px;
+justify-content:center;
+}
+
+input{
+padding:14px;
+width:300px;
+border-radius:8px;
+border:none;
+font-size:16px;
+outline:none;
+}
+
+button{
+padding:12px 18px;
+border:none;
+border-radius:8px;
+background:#444;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#666;
+}
+
+#result{
+margin-top:30px;
+font-size:22px;
+font-weight:bold;
+}
+
+#stressBox{
+margin-top:30px;
+display:none;
+background:#111;
+padding:20px;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#stressBox:hover{
+background:#222;
+}
+
+#payment{
+display:none;
+margin-top:25px;
+font-size:18px;
+}
+
+#payment img{
+width:120px;
+margin-top:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+#payment img:hover{
+transform:scale(1.1);
+}
+
+#selectButtons{
+margin:15px 0;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Axtarış Sistemi</h1>
+
+<div class="search-box">
+<input id="searchInput" placeholder="Axtarış yaz...">
+<button onclick="search()">Axtar</button>
+</div>
+
+<div id="result"></div>
+
+<div id="stressBox" onclick="showPayment()">
+Stresinizi atmaq üçün bu iki peysəri söyə bilərsiz! (Klik edin)
+</div>
+
+<div id="payment">
+
+<h2>PEYSƏR SÖYÜŞÜ – 1 AZN</h2>
+
+<p>Kimi söymək istəyirsən?</p>
+
+<div id="selectButtons">
+<button onclick="choosePerson('Ülvi')">Ülvi</button>
+<button onclick="choosePerson('Mühit')">Mühit</button>
+</div>
+
+<p id="selectedPerson"></p>
+
+<p>Ödəniş üsulu:</p>
+
+<a href="https://m10.onelink.me/g54T/3sa4nuvt" target="_blank">
+<img src="https://cdn.prod.website-files.com/687df8fbf77109d01f751481/68dcfd5a6635eec1a74d2c2c_m10-white.svg">
+</a>
+
+<p>M10 ilə ödəniş et (logoya klik et)</p>
+
+</div>
+
+</div>
+
+<script>
+
+function search(){
+
+let text = document.getElementById("searchInput").value.toLowerCase()
+
+let keywords = ["peyser","peysər","serefsiz","şərəfsiz"]
+
+let found = keywords.some(word => text.includes(word))
+
+if(found){
+
+document.getElementById("result").innerHTML = "Nəticə: Ülvi və Mühit"
+document.getElementById("stressBox").style.display = "block"
+
+}else{
+
+document.getElementById("result").innerHTML = "Nəticə tapılmadı"
+document.getElementById("stressBox").style.display = "none"
+document.getElementById("payment").style.display = "none"
+
+}
+
+}
+
+function showPayment(){
+document.getElementById("payment").style.display = "block"
+document.getElementById("selectButtons").style.display = "block"
+}
+
+function choosePerson(name){
+document.getElementById("selectedPerson").innerHTML = "Seçdiyiniz: " + name
+}
+
+</script>
+
+</body>
+</html>
